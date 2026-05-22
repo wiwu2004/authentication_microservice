@@ -1,0 +1,59 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L22 7V17L12 22L2 17V7L12 2Z"/>
+        </svg>
+      </div>
+      <h1>Bem-vindo de volta</h1>
+      <p>Faça login para continuar</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="voce@exemplo.com"
+          [class.invalid]="email.invalid && email.touched"
+          autocomplete="email"
+        />
+        @if (email.invalid && email.touched) {
+          <span class="field-error">
+            {{ email.errors?.['required'] ? 'E-mail obrigatório.' : 'E-mail inválido.' }}
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.invalid]="password.invalid && password.touched"
+          autocomplete="current-password"
+        />
+        @if (password.invalid && password.touched) {
+          <span class="field-error">Mínimo de 6 caracteres.</span>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert alert-error">{{ errorMessage }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        @if (loading) { <span class="spinner"></span> } @else { Entrar }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Não tem conta? <a routerLink="/auth/register">Criar conta</a>
+    </p>
+  </div>
+</div>

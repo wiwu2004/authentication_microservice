@@ -1,0 +1,73 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L22 7V17L12 22L2 17V7L12 2Z"/>
+        </svg>
+      </div>
+      <span>Auth Service</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" (click)="logout()">Sair</button>
+  </header>
+
+  <main class="content">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Você está autenticado. Gerencie sua sessão abaixo.</p>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Access Token -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">Access Token (JWT)</span>
+          <span class="badge badge-success">Ativo</span>
+        </div>
+        <p class="token-preview">{{ truncate(accessToken) }}</p>
+        <p class="card-hint">Enviado automaticamente em cada requisição via <code>Authorization: Bearer</code></p>
+      </div>
+
+      <!-- Refresh Token -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">Refresh Token</span>
+          <span class="badge badge-info">Persistido</span>
+        </div>
+        <p class="token-preview">{{ truncate(refreshToken) }}</p>
+        <p class="card-hint">Usado para renovar o access token via <code>POST /auth/refresh</code></p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <h2>Ações da sessão</h2>
+      <div class="actions-row">
+        <div class="action-card">
+          <div class="action-header">
+            <span class="action-title">Renovar token</span>
+            <code class="endpoint">POST /auth/refresh</code>
+          </div>
+          <p class="action-desc">Gera um novo access token usando o refresh token atual sem precisar fazer login novamente.</p>
+          <button class="btn btn-accent" (click)="doRefresh()" [disabled]="refreshing">
+            @if (refreshing) { <span class="spinner"></span> Renovando… } @else { Renovar access token }
+          </button>
+          @if (refreshMessage) {
+            <span class="action-feedback" [class.ok]="refreshMessage.includes('sucesso')">
+              {{ refreshMessage }}
+            </span>
+          }
+        </div>
+
+        <div class="action-card action-card--danger">
+          <div class="action-header">
+            <span class="action-title">Encerrar sessão</span>
+            <code class="endpoint">POST /auth/logout</code>
+          </div>
+          <p class="action-desc">Remove o refresh token do servidor e limpa os dados de autenticação localmente.</p>
+          <button class="btn btn-danger" (click)="logout()">Fazer logout</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

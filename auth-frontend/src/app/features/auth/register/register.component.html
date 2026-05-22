@@ -1,0 +1,92 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L22 7V17L12 22L2 17V7L12 2Z"/>
+        </svg>
+      </div>
+      <h1>Criar conta</h1>
+      <p>Preencha os dados para se registrar</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-group">
+        <label for="name">Nome</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Seu nome completo"
+          [class.invalid]="name.invalid && name.touched"
+          autocomplete="name"
+        />
+        @if (name.invalid && name.touched) {
+          <span class="field-error">Nome deve ter no mínimo 2 caracteres.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="voce@exemplo.com"
+          [class.invalid]="email.invalid && email.touched"
+          autocomplete="email"
+        />
+        @if (email.invalid && email.touched) {
+          <span class="field-error">
+            {{ email.errors?.['required'] ? 'E-mail obrigatório.' : 'E-mail inválido.' }}
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.invalid]="password.invalid && password.touched"
+          autocomplete="new-password"
+        />
+        @if (password.invalid && password.touched) {
+          <span class="field-error">Mínimo de 6 caracteres.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar senha</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="••••••••"
+          [class.invalid]="confirmPassword.touched && form.errors?.['passwordMismatch']"
+          autocomplete="new-password"
+        />
+        @if (confirmPassword.touched && form.errors?.['passwordMismatch']) {
+          <span class="field-error">As senhas não coincidem.</span>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert alert-error">{{ errorMessage }}</div>
+      }
+      @if (successMessage) {
+        <div class="alert alert-success">{{ successMessage }}</div>
+      }
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        @if (loading) { <span class="spinner"></span> } @else { Criar conta }
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Já tem conta? <a routerLink="/auth/login">Fazer login</a>
+    </p>
+  </div>
+</div>
